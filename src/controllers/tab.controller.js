@@ -145,18 +145,18 @@ const createTab = {
                 .trim()
                 .required()
                 .messages({
-                    'string.base': 'Language must be a string',
-                    'string.empty': 'Language is required',
-                    'any.required': 'Language is required',
+                    'string.base': 'Tab5 Language must be a string',
+                    'string.empty': 'Tab5 Language is required',
+                    'any.required': 'Tab5 Language is required',
                 }),
 
             tab5Framework: Joi.string()
                 .trim()
                 .required()
                 .messages({
-                    'string.base': 'Framework must be a string',
-                    'string.empty': 'Framework is required',
-                    'any.required': 'Framework is required',
+                    'string.base': 'Tab5 Framework must be a string',
+                    'string.empty': 'Tab5 Framework is required',
+                    'any.required': 'Tab5 Framework is required',
                 }),
 
             versionCompatibility: Joi.string()
@@ -191,6 +191,7 @@ const createTab = {
             const tab = await Tab.create({ ...data, singleImage });
 
             res.status(httpStatus.CREATED).json({
+                status: httpStatus.OK,
                 success: true,
                 message: "Combined Tab created successfully",
                 data: tab,
@@ -198,6 +199,7 @@ const createTab = {
         } catch (error) {
             console.error("Error creating Tab:", error);
             res.status(httpStatus.INTERNAL_SERVER_ERROR).json({
+                status: httpStatus.INTERNAL_SERVER_ERROR,
                 success: false,
                 message: "Error creating Tab",
                 error: error.message,
@@ -313,6 +315,7 @@ const updateTab = {
                 ? `${baseUrl}/uploads/${req.file.filename}`
                 : "";
 
+            console.log('singleImage', singleImage)
             // merge image if uploaded
             const updateFields = { ...updateData };
             if (singleImage) updateFields.singleImage = singleImage;
@@ -328,12 +331,12 @@ const updateTab = {
             }
 
             res.status(httpStatus.OK).json({
+                // status: httpStatus.OK,
                 success: true,
                 message: "Tab updated successfully",
                 data: tab,
             });
         } catch (error) {
-            console.error("Update error:", error.message);
             if (!(error instanceof ApiError)) {
                 throw new ApiError(httpStatus.INTERNAL_SERVER_ERROR, "Error updating tab");
             }
@@ -407,7 +410,10 @@ const deleteTab = {
 
         await Tab.findByIdAndDelete(_id);
 
-        res.send({ message: 'Tab deleted successfully' });
+        res.status(200).send({
+            status: 'success',
+            message: 'Tab deleted successfully',
+        });
     }
 }
 
