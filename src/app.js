@@ -40,8 +40,10 @@ app.use(mongoSanitize());
 app.use(compression());
 
 // enable cors
-app.use(cors());
+// app.use(cors());
 app.options('*', cors());
+app.use(cors({ origin: true, credentials: true }));
+
 
 // jwt authentication
 app.use(passport.initialize());
@@ -69,9 +71,6 @@ app.use(express.static(path.resolve("./public")));
 
 app.use("/uploads", express.static("./uploads"));
 // app.use('/uploads', express.static('uploads'));
-
-
-
 
 // limit repeated failed requests to auth endpoints
 if (config.env === 'production') {
